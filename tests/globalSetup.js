@@ -1,10 +1,15 @@
+import dotenv from 'dotenv';
 import { chromium } from '@playwright/test';
 import path from 'path';
 import fs from 'fs';
 
-const ADMIN_URL = 'http://localhost:8080/wp-admin/';
-const USERNAME = 'root';
-const PASSWORD = 'pass';
+dotenv.config();
+
+const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
+const ADMIN_URL = `${BASE_URL}/wp-admin/`;
+const LOGIN_URL = `${BASE_URL}/wp-login.php`;
+const USERNAME = process.env.WP_ADMIN_USER || 'root';
+const PASSWORD = process.env.WP_ADMIN_PASS || 'pass';
 
 const FIXTURES = [
   { file: path.join(process.cwd(), 'tests', 'fixtures', 'New-Travel-Agency.csv'), mime: 'text/plain' },
@@ -16,7 +21,7 @@ export default async function globalSetup() {
   const page = await browser.newPage();
 
   // Log in
-  await page.goto('http://localhost:8080/wp-login.php');
+  await page.goto(LOGIN_URL);
   await page.getByLabel('Username or Email Address').fill(USERNAME);
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Log In' }).click();

@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 
+const GS_SERVICE_ACCOUNT_PATH = process.env.GS_SERVICE_ACCOUNT_PATH || 'tests/fixtures/gs-service-account.json';
+
 export async function createGoogleSheetApi(page) {
 
     // Configure API key if not already set
@@ -10,7 +12,7 @@ export async function createGoogleSheetApi(page) {
 
     if (!(await page.getByText('Your Google service account:').isVisible())) {
         const keyJson = fs.readFileSync(
-            path.join(process.cwd(), 'tests', 'fixtures', 'gs-service-account.json'), 'utf8'
+            path.join(process.cwd(), GS_SERVICE_ACCOUNT_PATH), 'utf8'
         );
         await page.locator('#wdt-google-sheet-settings').click();
         await page.locator('#wdt-google-sheet-settings').fill(keyJson);

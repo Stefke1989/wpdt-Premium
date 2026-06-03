@@ -1,5 +1,8 @@
+const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
+const LOGIN_URL = `${BASE_URL}/wp-login.php`;
+
 export async function goToLoginPage(page) {
-    await page.goto('http://localhost:8080/wp-login.php');
+    await page.goto(LOGIN_URL);
 }
 
 export async function loginToPro(page, username, password) {

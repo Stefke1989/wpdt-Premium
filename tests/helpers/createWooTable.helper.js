@@ -1,7 +1,11 @@
+const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
+const ADMIN_URL = `${BASE_URL}/wp-admin/`;
+const BASE_URL_REGEX = new RegExp(BASE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
 export async function createWooTable(page) {
 
         // Create WooCommerce table
-        await page.goto('http://localhost:8080/wp-admin/');
+        await page.goto(ADMIN_URL);
         await page.getByRole('link', { name: 'wpDataTables' }).first().click();
         await page.getByRole('link', { name: ' Create a Table' }).click();
         await page.getByText('Build a WooCommerce Table. Create a detailed WooCommerce product table with').click();
@@ -26,7 +30,7 @@ export async function createWooTable(page) {
         await page.locator('#content_ifr').contentFrame().locator('#tinymce').fill(shortcode);
         await page.getByRole('button', { name: 'Publish', exact: true }).click();
 
-        await page.getByRole('link', { name: /localhost:8080/ }).waitFor({ state: 'visible', timeout: 10000 });
-        const pageLink = await page.getByRole('link', { name: /localhost:8080/ }).getAttribute('href');
+        await page.getByRole('link', { name: BASE_URL_REGEX }).waitFor({ state: 'visible', timeout: 10000 });
+        const pageLink = await page.getByRole('link', { name: BASE_URL_REGEX }).getAttribute('href');
         await page.goto(pageLink); // Go to the full URL
     }
