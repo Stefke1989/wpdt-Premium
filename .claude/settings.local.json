@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /home/stefan/Downloads -name \"*Travel-Agency*\" -o -name \"FRUITS*\" 2>/dev/null)",
+      "Read(//home/stefan/Downloads/**)",
+      "Bash(cp \"/home/stefan/Downloads/-New-Travel-Agency.csv\" \"/home/stefan/Desktop/wpdt TESTING/Production.Local.wpDataTables/tests/fixtures/\")",
+      "Bash(cp \"/home/stefan/Downloads/FRUITS.xlsx\" \"/home/stefan/Desktop/wpdt TESTING/Production.Local.wpDataTables/tests/fixtures/\")"
+    ]
+  }
+}
