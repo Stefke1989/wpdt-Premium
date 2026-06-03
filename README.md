@@ -13,6 +13,7 @@ Playwright projekat za automatizaciju testiranja **wpDataTables Premium** plugin
 - [VSCode](https://code.visualstudio.com/) (preporučeno)
 
 - WordPress lokalno okruženje pokrenuto na `http://localhost:8080`
+- Instaliran Classic Editor plugin u WordPress-u
 
 ---
 
