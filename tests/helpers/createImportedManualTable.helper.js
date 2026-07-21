@@ -1,6 +1,8 @@
+import { BASE_URL_REGEX } from './envConfig.helper.js';
+
 export async function createImportedManualTable(page) {
         // Create imported manual table
-        //await page.goto('http://localhost:8080/wp-admin/');
+        //await page.goto(ADMIN_URL);
         await page.getByRole('link', { name: 'wpDataTables' }).first().waitFor({ state: 'visible' });
 
         await page.getByRole('link', { name: 'wpDataTables' }).first().click();
@@ -35,8 +37,8 @@ export async function createImportedManualTable(page) {
         await page.locator('#content_ifr').contentFrame().locator('#tinymce').fill(shortcode);
         await page.getByRole('button', { name: 'Publish', exact: true }).click();
 
-        await page.getByRole('link', { name: /localhost:8080/ }).waitFor({ state: 'visible', timeout: 10000 });
-        const pageLink = await page.getByRole('link', { name: /localhost:8080/ }).getAttribute('href');
+        await page.getByRole('link', { name: BASE_URL_REGEX }).waitFor({ state: 'visible', timeout: 10000 });
+        const pageLink = await page.getByRole('link', { name: BASE_URL_REGEX }).getAttribute('href');
         await page.goto(pageLink); // Go to the full URL
 
     }

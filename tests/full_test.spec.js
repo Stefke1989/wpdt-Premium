@@ -15,9 +15,8 @@ import { createSQLQueryTable } from './helpers/createSqlQuery.helper';
 import { createPost } from './helpers/createWpPost.helper';
 import { createWooTable } from './helpers/createWooTable.helper';
 import { createXmlTable } from './helpers/createXml.helper';
+import { BASE_URL, ADMIN_URL, LOGIN_URL } from './helpers/envConfig.helper.js';
 
-const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
-const ADMIN_URL = `${BASE_URL}/wp-admin/`;
 const USERNAME = process.env.WP_ADMIN_USER || 'root';
 const PASSWORD = process.env.WP_ADMIN_PASS || 'pass';
 

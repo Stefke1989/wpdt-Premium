@@ -12,7 +12,7 @@ Playwright projekat za automatizaciju testiranja **wpDataTables Premium** plugin
 
 - [VSCode](https://code.visualstudio.com/) (preporučeno)
 
-- WordPress lokalno okruženje pokrenuto na `http://localhost:8080`
+- WordPress lokalno okruženje konfigurirano u `.env` putem `BASE_URL` (podrazumevano `http://localhost:8080`)
 - Instaliran Classic Editor plugin u WordPress-u
 
 ---
@@ -50,10 +50,13 @@ WP_ADMIN_PASS=tvoja_lozinka
 GS_SERVICE_ACCOUNT_PATH=tests/fixtures/gs-service-account.json
 ```
 
+> Napomena: testovi sada koriste `BASE_URL` iz `.env`, pa se adresa može promeniti bez izmene koda.
+
 ### 4. Google Sheets service account
 
-Fajl `tests/fixtures/gs-service-account.json` nije na GitHubu iz sigurnosnih razloga.
-Dobićeš ga zasebno (Slack) — stavi ga u `tests/fixtures/` folder.
+Fajl `tests/fixtures/gs-service-account.json` nije u verzionom kontrolisanju iz bezbednosnih razloga.
+Ključ moraš dodati ručno, zato što sadrži osetljive podatke koji ne bi trebalo da se dele u GitHub repozitorijumu.
+Dobićeš ga zasebno (Slack) — stavi ga u `tests/fixtures/` folder i ažuriraj `GS_SERVICE_ACCOUNT_PATH` ako je potrebno.
 
 ### 5. Pokreni WordPress lokalno
 

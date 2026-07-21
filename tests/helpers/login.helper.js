@@ -1,5 +1,4 @@
-const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
-const LOGIN_URL = `${BASE_URL}/wp-login.php`;
+import { LOGIN_URL } from './envConfig.helper.js';
 
 export async function goToLoginPage(page) {
     await page.goto(LOGIN_URL);

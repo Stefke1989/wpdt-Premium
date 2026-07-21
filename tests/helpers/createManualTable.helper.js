@@ -1,6 +1,4 @@
-const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
-const ADMIN_URL = `${BASE_URL}/wp-admin/`;
-const BASE_URL_REGEX = new RegExp(BASE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+import { ADMIN_URL, BASE_URL_REGEX } from './envConfig.helper.js';
 
 export async function createManualTable(page) {
 

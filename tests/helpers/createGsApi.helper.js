@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { BASE_URL_REGEX } from './envConfig.helper.js';
 
 const GS_SERVICE_ACCOUNT_PATH = process.env.GS_SERVICE_ACCOUNT_PATH || 'tests/fixtures/gs-service-account.json';
 
@@ -43,8 +44,8 @@ export async function createGoogleSheetApi(page) {
     await page.locator('#content_ifr').contentFrame().locator('#tinymce').fill(shortcode);
     await page.getByRole('button', { name: 'Publish', exact: true }).click();
 
-    await page.getByRole('link', { name: /localhost:8080/ }).waitFor({ state: 'visible', timeout: 10000 });
-    const pageLink = await page.getByRole('link', { name: /localhost:8080/ }).getAttribute('href');
+    await page.getByRole('link', { name: BASE_URL_REGEX }).waitFor({ state: 'visible', timeout: 10000 });
+    const pageLink = await page.getByRole('link', { name: BASE_URL_REGEX }).getAttribute('href');
     await page.goto(pageLink);
 
 }
